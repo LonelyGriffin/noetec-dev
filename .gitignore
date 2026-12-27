@@ -1,0 +1,7 @@
+# Related repositories are independent clones, not part of this repository.
+/repositories/
+
+# Local tooling
+.DS_Store
+Thumbs.db
+*.log
