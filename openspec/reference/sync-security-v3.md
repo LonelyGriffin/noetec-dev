@@ -5,8 +5,8 @@
 
 **Format version: 3. Status: accepted target contract. Implementation exists for
 new vaults, but the capability remains ACCEPTED pending the
-requirement-by-requirement coverage audit in BACKLOG-004. Sync v2 is archived and
-not interoperable.**
+[requirement-by-requirement coverage audit](https://github.com/LonelyGriffin/noetec-workspace/issues/5).
+Sync v2 is archived and not interoperable.**
 
 This contract defines vault users and permissions, signed device registries,
 invitations, key rotation, segment-seal authentication, HLC drift, and

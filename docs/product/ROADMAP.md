@@ -2,135 +2,61 @@
 
 [**English**](ROADMAP.md) · [Русский](ROADMAP_RU.md)
 
-A date-free overview of the development phases and the state of each piece.
-This is a "living" document: the structure, statuses, and level of detail change
-as development goes on.
+A date-free overview of Noetec's direction. The live task list, priorities, and
+status are in the [Noetec Project](https://github.com/users/LonelyGriffin/projects/1).
 
-Implementation checkmarks and Windows milestone verification below do **not** set
-the capability lifecycle status. All six capabilities — `vault-management`,
-`page-editing`, `saved-synchronization`, `sync-transactions`, `sync-security`, and
-`content-addressed-blobs` — remain **ACCEPTED** pending the
-requirement-by-requirement audit in
-[BACKLOG-004](backlog/BACKLOG-004-verify-spec-implementation-coverage.md); existing
-implementation or milestone acceptance alone does not make a capability
-**IMPLEMENTED**.
+Project status and milestone completion do not set the capability lifecycle.
+Accepted capabilities remain **ACCEPTED** until the
+[coverage audit](https://github.com/LonelyGriffin/noetec-workspace/issues/5)
+verifies every accepted requirement.
 
-## Status
+## Current foundation
 
-- ✅ Done
-- 🔨 Now — in progress
-- 🔜 Soon — up next
-- ⏳ Later — planned for the future
+Noetec has a Windows prototype with a block-based editor, stable page and block
+IDs, local-first operation, a signed journal, content-addressed attachments, and
+file-based synchronization. Saved pages are materialized from the journal rather
+than maintained as live page files.
 
-## 🔨 Prototype (alpha version)
+## Prototype — alpha
 
-Getting the app to a usable prototype on Windows, the platform verified so far.
-Plan to test and use it only myself for now.
+Make the Windows prototype reliable enough for personal use.
 
-- ✅ Foundation
-  - ✅ Vault management — create/open block-centric journal-only vaults (no legacy-vault migration)
-  - ✅ Block-based page model with stable page and block IDs
-  - ✅ Local-first, offline-first operation
-- 🔨 Basic editor functionality
-  - ✅ Basic page/block editor — create, edit, and rename pages by stable page ID
-  - ✅ Text editing — selection, clipboard, IME/keyboard/pointer input
-  - 🔨 Editor block coverage and round-trip
-    - ✅ Text paragraph
-    - 🔨 Link
-    - 🔜 Header
-- 🔨 Basic sync & user system
-  - ✅ Device and user identity with signed registries
-  - 🔨 Signed journal sync engine — saved-state merge, verification, and recovery; hardening continues
-  - 🔨 Manual conflict resolution — merge/resolution engine exists; visual resolution UX remains
-  - 🔨 End-to-end sync hardening and verification
-  - 🔜 Seed recovery must establish owner trust binding — [BACKLOG-001](backlog/BACKLOG-001-restore-seed-owner-trust.md)
-- ⏳ QoL & UI/UX
-  - ⏳ Rework the prototype UI into a polished, friendly interface
-  - ⏳ Quality-of-life improvements — smoother editing, shortcuts, visual feedback
-  - ⏳ User scope settings
-  - ⏳ Onboarding and empty states for new users
-- ⏳ Polishing and release
-  - ⏳ Expand the integration test suite for the prototype scope (currently 5 Windows integration files)
-  - ⏳ Refactoring and polish app architecture
-  - ⏳ Polish and stabilize the prototype behavior
+- Finish basic link and heading editing.
+- Harden synchronization, recovery, and visual conflict resolution.
+- Resolve owner-trust recovery and vault lifecycle gaps.
+- Expand Windows integration and specification coverage.
 
-## ⏳ Expansion (beta version)
+[Alpha milestone](https://github.com/LonelyGriffin/noetec-workspace/milestone/1)
 
-An app with rich functionality and full features. I'm planning to test it out with a small, close circle of people.
+## Expansion — beta
 
-- ⏳ Full block editor and text-format interoperability
-  - ⏳ Extend the editor to full block coverage, with Markdown import/export (future, currently unimplemented)
-    - ⏳ lists
-    - ⏳ tasks (simple checkboxes)
-    - ⏳ code
-    - ⏳ quotes
-    - ⏳ tables
-    - ⏳ callouts
-  - ⏳ Tags system
-  - ⏳ Slash-commands
-  - ⏳ Embeds
-  - ⏳ Mathematics formulas
-- ✅ Core rebuildable derived SQLite index and warm-restart cache
-- ⏳ Meta-properties — status, start/end dates, custom properties
-- ⏳ Search
-- ⏳ Block references and backlinks
-- ⏳ Templates — note and block
-- ⏳ Native task blocks
-- ⏳ Event handling
-- ⏳ Built-in calendar
-- ⏳ Agenda views
-- ⏳ Board canvas
-- ⏳ Query blocks
-  - ⏳ Outliner
-  - ⏳ Table
-  - ⏳ Kanban
-  - ⏳ Timeline
-- ⏳ Pages history navigation
+Grow the editor into a richer personal knowledge tool: additional block types,
+import/export, metadata, search, linked content, templates, tasks, calendars,
+query views, canvas boards, and page history. This stage is intended for testing
+with a small group.
 
-## ⏳ Sync & collaboration (release candidate)
+[Beta milestone](https://github.com/LonelyGriffin/noetec-workspace/milestone/2)
 
-To create an app that fits a wide audience and different use cases. Server
-sync, P2P transport, and live collaboration are deferred and are not
-implemented today; devices currently exchange `.sync` contents as files.
+## Sync & collaboration — release candidate
 
-- ⏳ Server-based sync — self-hosted or hosted durable replica and central services, with the same verified client-side merge
-- ⏳ Teams, roles, and access control (requires server sync)
-- ⏳ Peer-to-peer sync — devices synchronize directly
-- ⏳ Live collaboration — real-time co-editing (deferred; approach to be designed)
-- ⏳ Plugins ecosystem
+Add server and peer-to-peer synchronization, interoperable roles and access
+control, live collaboration, and whole-product end-to-end verification.
 
-## ⏳ Independent tooling and data portability (future)
+[Release candidate milestone](https://github.com/LonelyGriffin/noetec-workspace/milestone/3)
 
-None of the capabilities below are implemented today. The in-process read-only
-`VaultReader` module exists, but standalone verification/export tools, a user
-CLI, import/export, and MCP are still future work.
+## Later workstreams
 
-- ⏳ Independent verify/export — standalone tools built on the engine module to verify vault journals and export readable content outside the Flutter app
-- ⏳ User CLI for verification, export, and related operations
-- ⏳ Import/export — Markdown and other user-facing import/export formats
-- ⏳ MCP server and skills on top of the engine API
-- ⏳ Checkpoints — separately designed replay optimization; current bootstrap/catch-up replays verified journal history with a rebuildable warm cache
+These directions remain visible in the Project without a release milestone:
 
-## ⏳ Public Documentation
+- **Independent tooling:** standalone verification/export, a user CLI, MCP, and
+  journal replay checkpoints.
+- **Public documentation:** a product website, user guides, template gallery,
+  self-hosting, and developer documentation.
+- **Platforms:** verified Android, macOS, iOS, and Linux support.
 
-The public-facing material that makes the app discoverable and usable.
+## Planning workflow
 
-- ⏳ Marketing website with feature showcases, setup variants and release notes
-- ⏳ Comprehensive user manual and comprehensive video/visual guides
-- ⏳ Interactive templates gallery and community-driven showcase
-- ⏳ Self-hosting deployment guides and API/developer documentation
-
-## ⏳ Cross platform adaptation
-
-Windows is the verified platform. Android, macOS, and iOS are architectural
-targets without build-confirmed support; each platform's build and verification
-work is a separate future task.
-
-- ⏳ Android
-  - ⏳ Android build, SQLite packaging, lifecycle/IME/runtime checks, and platform adapters
-  - ⏳ Android e2e tests on emulators or devices
-- ⏳ macOS
-  - ⏳ macOS build, SQLite packaging, and sandbox/key/file coordination checks
-- ⏳ iOS
-  - ⏳ iOS build, SQLite packaging, and key/file coordination and device checks
-- ⏳ Linux
+Planned product and engineering Issues live in the
+[workspace](https://github.com/LonelyGriffin/noetec-workspace/issues). Community
+bug reports and proposals may remain in the repository where they were opened;
+they are triaged in the same Project. Pull requests link to the relevant Issue.
