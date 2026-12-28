@@ -54,60 +54,6 @@ Plan to test and use it only myself for now.
   - ⏳ Refactoring and polish app architecture
   - ⏳ Polish and stabilize the prototype behavior
 
-## ✅ Storage redesign (sync v3)
-
-This completed milestone established the block-centric model and state-based sync
-v3 core for new vaults. Live page files were subsequently replaced by the current
-journal-only engine below. Legacy vaults are not migrated. See the
-[current storage architecture](../architecture/noetec/storage-engine.md).
-
-- ✅ Global block placements, occurrences, and atomic cross-page transactions
-- ✅ Vault-wide state-based synchronization
-  - ✅ Field versions, explicit conflict resolutions, equivalent versions, and structural conflicts
-  - ✅ Per-device segmented streams with one end seal per file
-  - ✅ Durable outbox and partial-write recovery
-- ✅ Content-addressed whole-file attachments
-
-## ✅ Journal-only modular monolith
-
-The modular-monolith milestone was implemented and verified on Windows. The signed open journal in `.sync` is the
-only source of saved data. Live `pages/*.noetec.json` projections and
-`PageV4Codec` are removed; pages are domain objects materialized from merge
-state. Catalog, sessions, rename, and references use stable page IDs. Old vaults
-and sessions are not migrated. See the [storage engine](../architecture/noetec/storage-engine.md)
-and the [journal-only design rationale](../architecture/noetec/decisions-rationale.md#journal-only-storage-and-modular-monolith).
-
-- ✅ Modular monolith engine inside the existing package
-  - ✅ Pure-Dart `VaultWriter` owns storage lifecycle, saves, sync rounds, merge/index, conflict resolution, recovery, and materialized pages without importing Flutter UI
-  - ✅ Read-only `VaultReader` opens with an explicit trust anchor and has no side effects (no local identity, writer state, directory creation, or vault modification)
-  - ✅ Application adapter (`VaultRuntimeAdapter`) translates engine events into existing reactive UI state; no parallel orchestration path
-- ✅ Durable save chain: `outbox + own head → blobs → journal → merge + index → complete`
-- ✅ Local storage boundaries
-  - ✅ `.noetec/state.sqlite` holds irreplaceable writer state and unsaved branches
-  - ✅ `.noetec/cache/` is rebuildable from verified history; deleting the cache rebuilds it without changing device identity
-- ✅ Lost writer-state recovery surface
-  - ✅ `Start a new device identity` is offered only for confirmed writer-state loss; it registers a new device ID and a new stream from seq 1 while preserving journal history
-  - ✅ Other storage errors expose selectable error text and `Copy error` without offering a new device identity
-- ✅ Path-free page identity and sessions
-  - ✅ Pages materialize for editor and catalog directly from merge state; no `pages/` files are written
-  - ✅ `.noetec/session.json` stores `open_page_ids` and `active_page_id`
-- ✅ Windows verification and M2 acceptance
-  - ✅ Automated baseline: the unit/widget suite and Windows integration scenarios (`editor_interaction_test.dart`, `saved_restart_test.dart`, `unsaved_restart_test.dart`, `user_device_management_test.dart`, `storage_recovery_test.dart`)
-  - ✅ `storage_recovery_test.dart` covers `.noetec/cache/` deletion and `state.sqlite` loss with `Start a new device identity`
-  - ✅ M2 accepted by the user based on automated tests; a real OS force-kill check was also verified manually (integration tests recreate the app inside the harness rather than killing the OS process)
-
-## ⏳ Independent tooling and data portability (future)
-
-None of the capabilities below are implemented today. The in-process read-only
-`VaultReader` module exists, but standalone verification/export tools, a user
-CLI, import/export, and MCP are still future work.
-
-- ⏳ Independent verify/export — standalone tools built on the engine module to verify vault journals and export readable content outside the Flutter app
-- ⏳ User CLI for verification, export, and related operations
-- ⏳ Import/export — Markdown and other user-facing import/export formats
-- ⏳ MCP server and skills on top of the engine API
-- ⏳ Checkpoints — separately designed replay optimization; current bootstrap/catch-up replays verified journal history with a rebuildable warm cache
-
 ## ⏳ Expansion (beta version)
 
 An app with rich functionality and full features. I'm planning to test it out with a small, close circle of people.
@@ -152,6 +98,18 @@ implemented today; devices currently exchange `.sync` contents as files.
 - ⏳ Peer-to-peer sync — devices synchronize directly
 - ⏳ Live collaboration — real-time co-editing (deferred; approach to be designed)
 - ⏳ Plugins ecosystem
+
+## ⏳ Independent tooling and data portability (future)
+
+None of the capabilities below are implemented today. The in-process read-only
+`VaultReader` module exists, but standalone verification/export tools, a user
+CLI, import/export, and MCP are still future work.
+
+- ⏳ Independent verify/export — standalone tools built on the engine module to verify vault journals and export readable content outside the Flutter app
+- ⏳ User CLI for verification, export, and related operations
+- ⏳ Import/export — Markdown and other user-facing import/export formats
+- ⏳ MCP server and skills on top of the engine API
+- ⏳ Checkpoints — separately designed replay optimization; current bootstrap/catch-up replays verified journal history with a rebuildable warm cache
 
 ## ⏳ Public Documentation
 
