@@ -12,11 +12,11 @@ coverage.
 | Non-UI scenario tests | `test/lib/systems/` | Multi-component storage, merge, sync, and recovery behavior without native app launches |
 | UI integration tests | `integration/` | Real app workflows with the integration harness and temporary filesystem |
 | Residual manual cases | `docs/manual-testing/` | Only environmental boundaries and assertions not covered automatically |
-| Capability coverage audit | Workspace BACKLOG-004 | Requirement-by-requirement implementation and verification traceability |
+| Capability coverage audit | [Workspace Issue #5](https://github.com/LonelyGriffin/noetec-workspace/issues/5) | Requirement-by-requirement implementation and verification traceability |
 
 A green test run is evidence for the exercised behavior, not automatic proof that
-an entire capability is implemented. Known limitations remain visible in the
-backlog and manual catalog even when unrelated suites pass.
+an entire capability is implemented. Known limitations remain visible in GitHub
+Issues and the manual catalog even when unrelated suites pass.
 
 ## Commands
 
@@ -57,8 +57,9 @@ implementation is absent, partial, or unverified. It becomes `IMPLEMENTED` only
 after every accepted requirement is implemented and verified.
 
 After an accepted requirement changes, the capability returns to `ACCEPTED` until
-the new behavior is verified. BACKLOG-004 owns the initial audit; individual
-backlog items own specific known gaps.
+the new behavior is verified. The
+[coverage audit](https://github.com/LonelyGriffin/noetec-workspace/issues/5) owns
+the initial audit; individual GitHub Issues own specific known gaps.
 
 ## Documentation verification
 
