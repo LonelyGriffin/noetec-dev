@@ -7,7 +7,7 @@ status are in the [Noetec Project](https://github.com/users/LonelyGriffin/projec
 
 Project status and milestone completion do not set the capability lifecycle.
 Accepted capabilities remain **ACCEPTED** until the
-[coverage audit](https://github.com/LonelyGriffin/noetec-workspace/issues/5)
+[coverage audit](https://github.com/LonelyGriffin/noetec-dev/issues/5)
 verifies every accepted requirement.
 
 ## Current foundation
@@ -26,7 +26,7 @@ Make the Windows prototype reliable enough for personal use.
 - Resolve owner-trust recovery and vault lifecycle gaps.
 - Expand Windows integration and specification coverage.
 
-[Alpha milestone](https://github.com/LonelyGriffin/noetec-workspace/milestone/1)
+[Alpha milestone](https://github.com/LonelyGriffin/noetec-dev/milestone/1)
 
 ## Expansion — beta
 
@@ -35,14 +35,14 @@ import/export, metadata, search, linked content, templates, tasks, calendars,
 query views, canvas boards, and page history. This stage is intended for testing
 with a small group.
 
-[Beta milestone](https://github.com/LonelyGriffin/noetec-workspace/milestone/2)
+[Beta milestone](https://github.com/LonelyGriffin/noetec-dev/milestone/2)
 
 ## Sync & collaboration — release candidate
 
 Add server and peer-to-peer synchronization, interoperable roles and access
 control, live collaboration, and whole-product end-to-end verification.
 
-[Release candidate milestone](https://github.com/LonelyGriffin/noetec-workspace/milestone/3)
+[Release candidate milestone](https://github.com/LonelyGriffin/noetec-dev/milestone/3)
 
 ## Later workstreams
 
@@ -57,6 +57,6 @@ These directions remain visible in the Project without a release milestone:
 ## Planning workflow
 
 Planned product and engineering Issues live in the
-[workspace](https://github.com/LonelyGriffin/noetec-workspace/issues). Community
-bug reports and proposals may remain in the repository where they were opened;
+[development repository](https://github.com/LonelyGriffin/noetec-dev/issues).
+Community bug reports and proposals may remain in the repository where they were opened;
 they are triaged in the same Project. Pull requests link to the relevant Issue.

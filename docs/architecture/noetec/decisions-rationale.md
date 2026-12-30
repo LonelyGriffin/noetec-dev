@@ -77,7 +77,7 @@ Journal and materialized domain objects share one block schema, and no live page
 files or parallel snapshots compete with saved history. Structural and editing
 rules are specified by `page-editing` and `sync-transactions`.
 Implementation exists for new vaults; old vaults are not migrated. Full
-capability coverage remains `ACCEPTED` pending [coverage audit](https://github.com/LonelyGriffin/noetec-workspace/issues/5).
+capability coverage remains `ACCEPTED` pending [coverage audit](https://github.com/LonelyGriffin/noetec-dev/issues/5).
 
 **Consequences.**
 - Cross-page moves preserve identity and can be recorded atomically.
@@ -119,7 +119,7 @@ architectural choice is therefore a journal-backed state machine with local
 recovery state, not a collection of independently synchronized page documents.
 
 Implementation exists for new vaults; full capability coverage remains
-`ACCEPTED` pending [coverage audit](https://github.com/LonelyGriffin/noetec-workspace/issues/5). The earlier v2 sync and Markdown v3 storage were
+`ACCEPTED` pending [coverage audit](https://github.com/LonelyGriffin/noetec-dev/issues/5). The earlier v2 sync and Markdown v3 storage were
 removed with no migration. Later simplifications: checkpoints removed,
 independent per-block tombstones, minimal exact-byte seals, compact
 merge-state, warm-restart cache.

@@ -12,7 +12,7 @@ coverage.
 | Non-UI scenario tests | `test/lib/systems/` | Multi-component storage, merge, sync, and recovery behavior without native app launches |
 | UI integration tests | `integration/` | Real app workflows with the integration harness and temporary filesystem |
 | Residual manual cases | `docs/manual-testing/` | Only environmental boundaries and assertions not covered automatically |
-| Capability coverage audit | [Workspace Issue #5](https://github.com/LonelyGriffin/noetec-workspace/issues/5) | Requirement-by-requirement implementation and verification traceability |
+| Capability coverage audit | [Development repository issue #5](https://github.com/LonelyGriffin/noetec-dev/issues/5) | Requirement-by-requirement implementation and verification traceability |
 
 A green test run is evidence for the exercised behavior, not automatic proof that
 an entire capability is implemented. Known limitations remain visible in GitHub
@@ -31,8 +31,8 @@ dart run scripts/run_integration_tests.dart integration/<file>.dart
 
 The integration runner starts one process per test file and defaults to
 `--jobs 1`. Its WSLg rendering workaround and optional slow-motion HUD are
-documented in the workspace `noetec-integration-testing` skill. Contributors can
-use the commands above without that agent skill.
+documented in the development repository's `noetec-integration-testing` skill.
+Contributors can use the commands above without that agent skill.
 
 ## Integration boundary
 
@@ -58,13 +58,13 @@ after every accepted requirement is implemented and verified.
 
 After an accepted requirement changes, the capability returns to `ACCEPTED` until
 the new behavior is verified. The
-[coverage audit](https://github.com/LonelyGriffin/noetec-workspace/issues/5) owns
+[coverage audit](https://github.com/LonelyGriffin/noetec-dev/issues/5) owns
 the initial audit; individual GitHub Issues own specific known gaps.
 
 ## Documentation verification
 
 For documentation-only changes, use the checks in the affected repository's
-CONTRIBUTING guide. In this workspace, validate specifications with:
+CONTRIBUTING guide. From the development root, validate specifications with:
 
 ```sh
 openspec validate --all --strict

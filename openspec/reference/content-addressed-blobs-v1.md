@@ -5,7 +5,7 @@
 
 **Format version: 1. Status: accepted target contract. Implementation exists for
 new vaults, but the capability remains ACCEPTED pending the
-[requirement-by-requirement coverage audit](https://github.com/LonelyGriffin/noetec-workspace/issues/5).**
+[requirement-by-requirement coverage audit](https://github.com/LonelyGriffin/noetec-dev/issues/5).**
 
 This contract defines transport-independent immutable whole-file attachment objects
 and their references. Object semantics apply to any transport; current verified

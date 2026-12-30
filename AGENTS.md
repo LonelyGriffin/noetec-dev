@@ -1,16 +1,17 @@
-# Noetec workspace
+# Noetec development
 
-This workspace is the official place for Noetec requirements, planning, and
-development process. Code lives in the repositories under `repositories/`
+This development repository is the official place for Noetec requirements,
+planning, and development process. Code lives in the repositories under `repositories/`
 (independent git clones, ignored by this repository).
 
 ## Layout
 
-See [What is here](README.md#what-is-here) for the workspace layout.
+See [What is here](README.md#what-is-here) for the development repository
+layout.
 
 ## Rules
 
-- Work from this workspace root. Read the target repository's `AGENTS.md` before
+- Work from this development root. Read the target repository's `AGENTS.md` before
   changing code in `repositories/<repo>`; its rules apply there.
 - Accepted specs govern their scope; if code and an accepted spec disagree,
   report it instead of rewriting the spec to match code. Acceptance of a
@@ -25,8 +26,8 @@ See [What is here](README.md#what-is-here) for the workspace layout.
 - `docs/architecture/` is descriptive and follows the code. It never overrides
   a spec.
 - Git operations on a repository use `git -C repositories/<repo> ...`. This
-  workspace and each repository are separate git repositories with separate
-  history, branches, and pull requests. Do not mix their changes in one commit.
+  development repository and each code repository have separate Git histories,
+  branches, and pull requests. Do not mix their changes in one commit.
 - Preserve existing work. Do not discard unrelated changes or switch branches in
   a checkout used by another task; use separate worktrees for parallel changes.
 - Commit, push, open PRs, or publish releases only when requested. Do not merge
