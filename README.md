@@ -1,4 +1,4 @@
-# Noetec workspace
+# Noetec development
 
 The official place to plan and develop [Noetec](https://github.com/LonelyGriffin/noetec):
 requirements, product direction, architecture notes, and the shared agent setup.
@@ -9,12 +9,12 @@ Live priorities and task status are tracked in the
 ## Get started
 
 ```bash
-git clone https://github.com/LonelyGriffin/noetec-workspace.git
-cd noetec-workspace
+git clone https://github.com/LonelyGriffin/noetec-dev.git
+cd noetec-dev
 git clone https://github.com/LonelyGriffin/noetec.git repositories/noetec
 ```
 
-Open the workspace root in your editor or coding agent and work from there.
+Open the development root in your editor or coding agent and work from there.
 Each repository keeps its own build, test, and contribution instructions
 (see its `README.md` and `docs/CONTRIBUTING.md`).
 
@@ -27,14 +27,14 @@ Each repository keeps its own build, test, and contribution instructions
 | [openspec/changes](openspec/changes) | Proposed and archived changes |
 | [docs/architecture](docs/architecture) | How the code is organized |
 | [docs/product](docs/product) | [Vision](docs/product/vision.md) and [roadmap](docs/product/ROADMAP.md) |
-| `repositories/` | Local independent code-repository clones, each with its own instructions and history; not tracked by the workspace repository |
+| `repositories/` | Local independent code-repository clones, each with its own instructions and history; not tracked by the development repository |
 | [.agents/skills](.agents/skills) | Agent skills shared by the repositories |
 
 ## How changes are made
 
-Documentation and code can be edited directly, following the workspace and
-repository instructions. Update the affected requirements and descriptive
-documentation when behavior changes.
+Documentation and code can be edited directly, following the instructions in
+this repository and the relevant code repository. Update the affected
+requirements and descriptive documentation when behavior changes.
 
 [OpenSpec](https://github.com/Fission-AI/OpenSpec) is optional and is used only
 when explicitly requested. In that mode, propose a change (proposal, design, spec

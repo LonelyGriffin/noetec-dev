@@ -7,7 +7,7 @@
 
 Статусы Project и завершение milestone не определяют жизненный цикл возможностей.
 Принятые возможности остаются **ACCEPTED**, пока
-[проверка покрытия](https://github.com/LonelyGriffin/noetec-workspace/issues/5)
+[проверка покрытия](https://github.com/LonelyGriffin/noetec-dev/issues/5)
 не подтвердит каждое принятое требование.
 
 ## Текущая основа
@@ -26,7 +26,7 @@
 - Исправить доверие владельца при восстановлении и граничные случаи vault.
 - Расширить Windows integration-тесты и проверку покрытия спецификаций.
 
-[Alpha milestone](https://github.com/LonelyGriffin/noetec-workspace/milestone/1)
+[Alpha milestone](https://github.com/LonelyGriffin/noetec-dev/milestone/1)
 
 ## Расширение — бета
 
@@ -35,14 +35,14 @@
 представления запросов, канвас и история страниц. На этом этапе планируется
 тестирование с небольшим кругом людей.
 
-[Beta milestone](https://github.com/LonelyGriffin/noetec-workspace/milestone/2)
+[Beta milestone](https://github.com/LonelyGriffin/noetec-dev/milestone/2)
 
 ## Синхронизация и совместная работа — release candidate
 
 Добавить серверную и P2P-синхронизацию, совместимые роли и управление доступом,
 живое совместное редактирование и сквозную проверку всего продукта.
 
-[Release candidate milestone](https://github.com/LonelyGriffin/noetec-workspace/milestone/3)
+[Release candidate milestone](https://github.com/LonelyGriffin/noetec-dev/milestone/3)
 
 ## Будущие направления
 
@@ -57,7 +57,7 @@
 ## Как ведётся планирование
 
 Плановые продуктовые и инженерные Issues находятся в
-[workspace](https://github.com/LonelyGriffin/noetec-workspace/issues). Сообщения
-об ошибках и предложения сообщества могут оставаться в репозитории, где их
+[репозитории разработки](https://github.com/LonelyGriffin/noetec-dev/issues).
+Сообщения об ошибках и предложения сообщества могут оставаться в репозитории, где их
 создали; они разбираются в том же Project. Pull requests ссылаются на связанные
 Issues.
