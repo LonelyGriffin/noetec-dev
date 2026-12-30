@@ -22,25 +22,29 @@ than maintained as live page files.
 Make the Windows prototype reliable enough for personal use.
 
 - Finish basic link and heading editing.
+- Introduce local profiles with one recovery phrase and derived vault identities.
+- Add trusted owner recovery, recovery receipts, and manual trust.
+- Isolate profile sessions and processes for multi-device verification.
 - Harden synchronization, recovery, and visual conflict resolution.
-- Resolve owner-trust recovery and vault lifecycle gaps.
-- Expand Windows integration and specification coverage.
+- Resolve vault lifecycle gaps and expand verification coverage.
 
 [Alpha milestone](https://github.com/LonelyGriffin/noetec-dev/milestone/1)
 
 ## Expansion — beta
 
 Grow the editor into a richer personal knowledge tool: additional block types,
-import/export, metadata, search, linked content, templates, tasks, calendars,
-query views, canvas boards, and page history. This stage is intended for testing
-with a small group.
+import/export, metadata, search, linked content, templates, task-based calendars,
+query views, canvas boards, and page history. Connect vaults through aggregate
+views, soft cross-vault references, and shared multiwindow sessions. This stage
+is intended for testing with a small group.
 
 [Beta milestone](https://github.com/LonelyGriffin/noetec-dev/milestone/2)
 
 ## Sync & collaboration — release candidate
 
 Add server and peer-to-peer synchronization, interoperable roles and access
-control, live collaboration, and whole-product end-to-end verification.
+control, live collaboration, and whole-product end-to-end verification, including
+multi-profile and multi-vault access scenarios.
 
 [Release candidate milestone](https://github.com/LonelyGriffin/noetec-dev/milestone/3)
 

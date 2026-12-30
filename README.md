@@ -26,7 +26,7 @@ Each repository keeps its own build, test, and contribution instructions
 | [openspec/reference](openspec/reference) | Formal documents shared by requirements: formats, layouts, field tables |
 | [openspec/changes](openspec/changes) | Proposed and archived changes |
 | [docs/architecture](docs/architecture) | How the code is organized |
-| [docs/product](docs/product) | [Vision](docs/product/vision.md) and [roadmap](docs/product/ROADMAP.md) |
+| [docs/product](docs/product) | [Vision](docs/product/vision.md), [roadmap](docs/product/ROADMAP.md), and the accepted [local profiles and cross-vault views brief](docs/product/local-profiles-and-cross-vault-views.md) |
 | `repositories/` | Local independent code-repository clones, each with its own instructions and history; not tracked by the development repository |
 | [.agents/skills](.agents/skills) | Agent skills shared by the repositories |
 
