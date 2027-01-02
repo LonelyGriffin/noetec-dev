@@ -3,7 +3,7 @@
 ## Purpose
 Defines observable behavior for saved synchronization: atomic visibility, preservation of unsaved work, conflict presentation, recovery, attachment availability, and local-state boundaries.
 
-Status: ACCEPTED. Sync v2 behavior is archived. Wire requirements live in the `sync-transactions` and `sync-security` capabilities (see `openspec/reference/sync-transactions-v3.md` and `openspec/reference/sync-security-v3.md`); attachment object rules are in `content-addressed-blobs`.
+Status: ACCEPTED. Wire requirements live in the `sync-transactions` and `sync-security` capabilities (see `openspec/reference/sync-transactions.md` and `openspec/reference/sync-security.md`); attachment object rules are in `content-addressed-blobs`.
 
 This capability owns user-visible outcomes. It delegates transaction, merge, stream-classification, seal, and blob-format rules to those capabilities rather than redefining them.
 

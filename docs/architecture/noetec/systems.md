@@ -20,7 +20,7 @@ streams that other systems subscribe to. `RecentVaultsStore`
 Vault creation awaits a mandatory owner-bootstrap callback (`onVaultCreated`)
 supplied by the composition root. Failures before bootstrap completes roll back
 the partial directory and in-memory vault/device state; failures after cannot
-delete the valid vault. The sync v3 layout (`.sync/streams`,
+delete the valid vault. The synchronization layout (`.sync/streams`,
 `.sync/blobs/sha256`) is created at vault open; the fresh-vault welcome page is
 published by the writer as a signed journal transaction after owner bootstrap,
 never by direct page-file writes.
@@ -47,7 +47,7 @@ unsaved branches (`UnsavedEditorBranch` → `BranchWalRecord` in writer state),
 and builds one vault-wide transaction on `savePage`/`saveAll` via
 `SaveTransactionBuilder`, handed to `VaultRuntimeAdapter.publishSave`.
 Per-page `clean`/`dirty`/`saving`/`error` notifiers feed the editor tab bar.
-`v3/` contains `WriterStateStore`, `branch_wal_record.dart`,
+The system directory contains `WriterStateStore`, `branch_wal_record.dart`, and
 `branch_wal_codec.dart`. Details: [storage-engine.md](storage-engine.md#save-chain).
 
 ## Registry — `lib/systems/registry_system/`
@@ -67,13 +67,13 @@ Pure-Dart `VaultReader`, `VaultWriter`, `VaultPublicationCoordinator`,
 `ObservableValue`, `storage_ports.dart` (`StorageVaultLifecycle`,
 `StorageIndex`, `StorageClock`). See [storage-engine.md](storage-engine.md).
 
-## Sync v3 — `lib/systems/sync_v3_system/`
+## Sync — `lib/systems/sync_system/`
 
 `VaultRuntimeAdapter`, merge engine/state, pipeline/transport/discovery, blobs,
 rebuild, outbox publisher, save builder, watcher, authorization. See
 [sync-engine.md](sync-engine.md).
 
-## Stream v3 — `lib/systems/stream_v3_system/`
+## Stream — `lib/systems/stream_system/`
 
 Segment layer: `SegmentOwnerWriter`, `SegmentCodec`, seal codec,
 `VerifiedStreamReader`, `StreamPositionTracker`, `hlc_drift.dart`. See
@@ -128,7 +128,7 @@ Pure data, no Flutter UI, no service dependencies.
 | `SelectionEntity` (+ `NoSelectionEntity`, `SingleCursorSelectionEntity`, `RangeSelectionEntity`, `PageCursorPosition`) | `page/selection.dart` | cursor / range state |
 | `PageEditAction` (sealed) | `page/page_edit_action.dart` | edit operations the editor emits (split carries the created block id) |
 | `MaterializedPage` / `PageBlock` / `InlineValue` / `BlobReference` | `page/schema/` | shared block schema of materialized pages and sync payloads |
-| `StreamId` / `TransactionId` / `ValueVersionId` | `sync_tx/sync_identities.dart` | canonical sync v3 identities |
+| `StreamId` / `TransactionId` / `ValueVersionId` | `sync_tx/sync_identities.dart` | canonical synchronization identities |
 | `SyncTransaction` + `TxChange` family | `sync_tx/transaction.dart` | vault-wide save envelope and change model |
 | `DeviceIdentity` | `device/` | local device record: deviceId + metadata only, no key material |
 | `UserIdentity` | `user/` | local vault-scoped identity: `userId`/`name`/`publicKey` only; authorization lives in `users.json` |

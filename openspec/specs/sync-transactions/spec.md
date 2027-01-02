@@ -2,16 +2,16 @@
 
 ## Purpose
 
-Defines vault-wide saved transactions, state-based field values, structure and ordering, segmented streams, end seals, and transport-independent synchronization (format version 3). User keys, authorization, signature verification, and drift warnings belong to the `sync-security` capability; blob content addressing belongs to `content-addressed-blobs`.
+Defines vault-wide saved transactions, state-based field values, structure and ordering, segmented streams, end seals, and transport-independent synchronization under the current development contract. User keys, authorization, signature verification, and drift warnings belong to the `sync-security` capability; blob content addressing belongs to `content-addressed-blobs`.
 
-Status: ACCEPTED (format version 3). Sync v2 is archived and not interoperable. Future server or P2P transports are not current implementation coverage.
+Status: ACCEPTED. Future server or P2P transports are not current implementation coverage.
 
-The formal protocol text (JSON shapes, formulas, byte layouts, algorithms, conformance list) is in `openspec/reference/sync-transactions-v3.md`, which keeps the original section numbers. Each requirement below points to the section holding its details. The keywords MUST, MUST NOT, SHOULD, and MAY have their RFC 2119 and RFC 8174 meanings; examples illustrate shape and do not override explicit requirements.
+The formal protocol text (JSON shapes, formulas, byte layouts, algorithms, conformance list) is in `openspec/reference/sync-transactions.md`, which keeps the original section numbers. Each requirement below points to the section holding its details. The keywords MUST, MUST NOT, SHOULD, and MAY have their RFC 2119 and RFC 8174 meanings; examples illustrate shape and do not override explicit requirements.
 
 ## Requirements
 
 ### Requirement: Saved transaction as atomic unit
-The system SHALL treat a saved transaction as the atomic unit of history, which MAY affect several blocks and pages. A transaction MUST NOT be treated as a keystroke record, global vault lock, file-path operation, or independently signed block operation. Details: reference/sync-transactions-v3.md §1.
+The system SHALL treat a saved transaction as the atomic unit of history, which MAY affect several blocks and pages. A transaction MUST NOT be treated as a keystroke record, global vault lock, file-path operation, or independently signed block operation. Details: reference/sync-transactions.md §1.
 
 #### Scenario: Cross-page change
 - **GIVEN** a save that moves a block between pages and updates references
@@ -19,7 +19,7 @@ The system SHALL treat a saved transaction as the atomic unit of history, which 
 - **THEN** it is one transaction covering all affected blocks and pages
 
 ### Requirement: Deterministic convergent merge
-For the same verified transaction set and schemas, every reader MUST obtain the same merge-state regardless of delivery order. Merge MUST be deterministic, commutative, associative, and idempotent. Local wall-clock time and drift warnings MUST NOT change the result. Details: reference/sync-transactions-v3.md §1.
+For the same verified transaction set and schemas, every reader MUST obtain the same merge-state regardless of delivery order. Merge MUST be deterministic, commutative, associative, and idempotent. Local wall-clock time and drift warnings MUST NOT change the result. Details: reference/sync-transactions.md §1.
 
 #### Scenario: Different delivery order
 - **GIVEN** two readers receive the same verified transactions in different orders
@@ -32,7 +32,7 @@ For the same verified transaction set and schemas, every reader MUST obtain the 
 - **THEN** the merge result is unchanged by the warning or local wall-clock time
 
 ### Requirement: No partial application of unsupported semantics
-Unsupported required semantics MUST NOT be applied partially or guessed. Details: reference/sync-transactions-v3.md §1, §3.
+Unsupported required semantics MUST NOT be applied partially or guessed. Details: reference/sync-transactions.md §1, §3.
 
 #### Scenario: Unsupported semantics
 - **GIVEN** a transaction requires semantics the reader does not support

@@ -58,6 +58,33 @@ These directions remain visible in the Project without a release milestone:
   self-hosting, and developer documentation.
 - **Platforms:** verified Android, macOS, iOS, and Linux support.
 
+## Development contracts and post-RC direction
+
+Before the first release candidate, internal Noetec protocols and formats are
+mutable development contracts changed in place. They do not acquire numeric
+component versions or development migration/fallback paths. Required JSON
+markers are exactly `v: dev`; SQLite development databases use fixed
+`PRAGMA user_version = 0` with complete structural validation. Merge-semantic
+changes explicitly invalidate development caches and verify cold/warm
+equivalence.
+
+The following is **non-normative future direction, not implemented behavior**.
+It distinguishes reading old formats, activating new write semantics, and
+physically migrating storage. Safe additive extensions that old readers can
+ignore without losing convergence or security need no version bump, transition,
+or migration. Append-only incompatible changes may use self-describing versioned
+envelopes with an authenticated capability/epoch boundary: old segments remain
+byte-for-byte verifiable under their original rules, and only later segments use
+new semantics after writers are coordinated and old clients stop. Structural,
+trust, or identity changes that cannot safely append an epoch require explicit
+migration with backup and coordinated writer cutover. Old history is never
+automatically rewritten or re-signed as a default upgrade path.
+
+Exact release markers, compatibility, capability negotiation, transition
+authorization, rollback protection, mixed-device behavior, migration, and
+downgrade policy require a separate owner decision and accepted pre-RC design.
+They are not implied by the development contract.
+
 ## Planning workflow
 
 Planned product and engineering Issues live in the

@@ -4,18 +4,18 @@
 
 Defines vault users and permissions, vault-scoped user keys, signed device registries, invitations, key rotation, segment-seal authentication, HLC drift warnings, owner trust, monotonic state, and verification failures for Noetec sync. Transaction and merge algorithms belong to the `sync-transactions` capability.
 
-Status: ACCEPTED (format version 3). Sync v2 is archived and not interoperable. This is a new format: readers and writers are not required to accept earlier Noetec sync or security formats, and no legacy sync compatibility is defined.
+Status: ACCEPTED. Readers and writers accept only the current development contract; all other data is invalid or unsupported without legacy-version classification, migration, fallback, or source modification.
 
-The formal normative document is `openspec/reference/sync-security-v3.md`; section numbers cited below (for example "§4.2") refer to it. Requirements use RFC 2119 and RFC 8174 meanings.
+The formal normative document is `openspec/reference/sync-security.md`; section numbers cited below (for example "§4.2") refer to it. Requirements use RFC 2119 and RFC 8174 meanings.
 
 Known open point: the concrete encoding of historical key boundaries is not yet fixed and MUST be fixed before independent implementations claim complete conformance (see "Historical boundary encoding").
 
-Explicit limitation: this version provides no freshness guarantee. See "No freshness guarantee".
+Explicit limitation: the current development contract provides no freshness guarantee. See "No freshness guarantee".
 
 ## Requirements
 
 ### Requirement: Untrusted shared folder
-The system SHALL treat the shared sync folder as untrusted: its contents may be read, modified, deleted, replaced, delayed, or rolled back. Private keys and local trusted state are outside this threat model. Details: reference/sync-security-v3.md §1.
+The system SHALL treat the shared sync folder as untrusted: its contents may be read, modified, deleted, replaced, delayed, or rolled back. Private keys and local trusted state are outside this threat model. Details: reference/sync-security.md §1.
 
 #### Scenario: Folder tampering
 - **GIVEN** a shared sync folder whose contents were modified by a third party

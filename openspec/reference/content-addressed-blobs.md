@@ -1,24 +1,25 @@
-# Noetec Content-Addressed Blobs v1
+# Noetec Content-Addressed Blobs
 
 > Normative reference for the `content-addressed-blobs` capability.
 > Section numbers are stable: requirements in `openspec/specs/content-addressed-blobs/spec.md` cite them.
 
-**Format version: 1. Status: accepted target contract. Implementation exists for
-new vaults, but the capability remains ACCEPTED pending the
+**Status: accepted target contract. Implementation exists for new vaults, but
+the capability remains ACCEPTED pending the
 [requirement-by-requirement coverage audit](https://github.com/LonelyGriffin/noetec-dev/issues/5).**
 
 This contract defines transport-independent immutable whole-file attachment objects
 and their references. Object semantics apply to any transport; current verified
 transport coverage is file synchronization only. Transaction semantics are defined
-in [sync transactions v3](sync-transactions-v3.md) (capability `sync-transactions`).
+in [sync transactions](sync-transactions.md) (capability `sync-transactions`).
 
 **MUST**, **MUST NOT**, **SHOULD**, and **MAY** have their RFC 2119 and RFC 8174
 meanings.
 
 ## 1. Object identity
 
-An object is the complete original byte sequence of one file. Version 1 uses
-SHA-256. The logical identity is the ordered pair `(algorithm, hash)` where
+An object is the complete original byte sequence of one file. The current
+development contract uses SHA-256. The logical identity is the ordered pair
+`(algorithm, hash)` where
 `algorithm` is `sha256` and `hash` is the full 64-character lowercase hexadecimal
 digest of the exact object bytes.
 
@@ -104,24 +105,26 @@ eliminate transport reordering.
 Objects are immutable. Editing an attachment creates a new object and a new block
 reference; it does not modify the old object.
 
-Version 1 retains objects indefinitely. Current-state reachability alone MUST NOT
-be used to delete an object because historical transactions may still reference
+Objects are retained indefinitely under the current development contract.
+Current-state reachability alone MUST NOT be used to delete an object because
+historical transactions may still reference
 it. Orphaned objects left by an interrupted publication MAY be considered only by
 a future explicit retention protocol with history-wide reachability and safety
 rules.
 
 Chunking, pack files, destructive GC, and encryption-aware content hashing are
-outside version 1.
+outside the current development contract.
 
 ## 7. Compatibility
 
-A future hash algorithm or chunked representation requires an explicit reference
-version or algorithm-specific contract. Readers MUST NOT infer the algorithm from
-hash length or silently accept a truncated digest.
+Each reference identifies its hash algorithm explicitly. A different hash
+algorithm or chunked representation requires an algorithm-specific contract.
+Readers MUST NOT infer the algorithm from hash length or silently accept a
+truncated digest.
 
 Compression or encryption changes the definition of stored bytes and requires a
-separate encoding profile. Version 1 stores the original bytes without an
-application-mandated compression or encryption envelope.
+separate encoding profile. The current development contract stores the original
+bytes without an application-mandated compression or encryption envelope.
 
 ## 8. Conformance evidence
 

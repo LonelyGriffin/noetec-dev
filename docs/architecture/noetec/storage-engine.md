@@ -59,7 +59,7 @@ flowchart TB
   - `MaterializedPageCatalog` — materializes page snapshots and computes affected pages.
   - `PageMaterializer` — builds immutable `MaterializedPage` (`rootProps` + preorder `blocks`) from merge-state.
 - **`storage_ports.dart`** — the application supplies vault lifecycle, index (`StorageIndex`), and clock (`StorageClock`, implemented by `HlcServiceImpl`) capabilities. Filesystem and key access remain external services.
-- **`VaultRuntimeAdapter`** (`lib/systems/sync_v3_system/vault_runtime_adapter.dart`) is a thin Flutter adapter: mirrors engine values into notifiers (`status`, `changes`). It owns no parallel orchestration path.
+- **`VaultRuntimeAdapter`** (`lib/systems/sync_system/vault_runtime_adapter.dart`) is a thin Flutter adapter: mirrors engine values into notifiers (`status`, `changes`). It owns no parallel orchestration path.
 - The engine imports no Flutter, widgets, application notifiers, global DI, or Windows-specific code. It is not a separate package yet.
 
 ## Two local databases
@@ -72,7 +72,14 @@ Both live under `.noetec`, outside `.sync`, and are never synchronized.
 | Nature | Irreplaceable, device-local | Fully rebuildable from the verified journal |
 | Holds | device/user id; own stream seq/head; active-segment identity; durable outbox; active-segment entry bytes; unsaved-branch WAL | pages, blocks, properties, references, conflicts, blob availability, FTS, views, cached remote verification positions, compact merge-state cache |
 | Loss | Device cannot continue its stream: new device identity + new stream from seq 1 (`recoverLostWriterState`) | Optimization and cached rollback knowledge lost; next bind does cold full replay |
-| Schema | Only `PRAGMA user_version = 4` with exact layout opens; anything else is rejected (`WriterStateUnusableException`) without modification | Versioned; may be discarded on schema/integrity failure |
+| Schema | Fixed development `PRAGMA user_version = 0` plus complete structural validation; every mismatch is rejected (`WriterStateUnusableException`) without modification | Fixed development `PRAGMA user_version = 0` plus complete structural validation; only this disposable database may be discarded and rebuilt on schema/integrity failure |
+
+The marker is fixed for all pre-RC development changes; neither database has an
+independent numeric component version. Validation covers required tables,
+ordered columns, constraints, indexes, and invariant rows rather than trusting
+`user_version` alone. A nonzero marker or malformed same-zero writer schema is
+unusable and remains untouched pending explicit recovery. A malformed index is
+rebuilt without touching writer state, journal history, or unsaved branches.
 
 Private keys stay in OS secure storage, never in either database. Missing or
 unusable writer state **never** silently recreates: the bind stops with an
@@ -81,7 +88,7 @@ explicit recovery surface.
 Writer-state tables: `meta`, `own_stream`, `outbox` (stage `recorded` /
 `journalPublished` / `mergeApplied`; mandatory `required_blobs` JSON array),
 `active_entries`, `branches` (+ `branch_base/current/created/deletes`).
-Implementation: `lib/systems/persistence_system/v3/writer_state_store.dart`.
+Implementation: `lib/systems/persistence_system/writer_state_store.dart`.
 
 The index runs on a worker isolate (inline runner in tests). See
 [systems.md](systems.md).

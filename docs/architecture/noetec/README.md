@@ -25,7 +25,7 @@ hide the gap.
 | [ui-architecture.md](ui-architecture.md) | Flux-style unidirectional flow, commands/handlers/notifiers, editor action loop |
 | [dependency-injection.md](dependency-injection.md) | get_it / watch_it / listen_it / command_it conventions |
 | [storage-engine.md](storage-engine.md) | Journal-only modular monolith, reader/writer, save chain, writer state vs index, block-centric model |
-| [sync-engine.md](sync-engine.md) | Sync v3 building blocks in code and their mapping to the normative capabilities |
+| [sync-engine.md](sync-engine.md) | Synchronization building blocks in code and their mapping to the normative capabilities |
 | [testing.md](testing.md) | Automated/manual test boundaries, conformance evidence, and capability verification |
 | [systems.md](systems.md) | Per-system catalog, entities, services, view layer |
 | [decisions-rationale.md](decisions-rationale.md) | The why: context, chosen approach, consequences, alternatives |

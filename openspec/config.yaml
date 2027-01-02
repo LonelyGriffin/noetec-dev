@@ -9,6 +9,22 @@ skillsScope: project
 #   context: |
 #     Designs and tasks must cover Windows, macOS, and Linux
 #     Write all artifacts in Spanish
+context: |
+  Before the first release candidate, every internal Noetec protocol and format
+  is a mutable development contract changed in place with its requirements,
+  documentation, tests, fixtures, and vectors. Do not introduce numeric component
+  versions, independent component-version matrices, development-data migration,
+  downgrade, dual readers, legacy negotiation, or fallback for superseded
+  development data. Required JSON wire/cache envelope markers are exactly
+  "v": "dev" and are strict, not wildcards. New writer/index SQLite databases
+  use fixed PRAGMA user_version = 0 with complete structural validation. Reject
+  invalid or unsupported development input generically without source rewrites;
+  never automatically delete or migrate irreplaceable writer state. A change to
+  merge semantics must explicitly invalidate affected development caches, rebuild
+  derived indexes through the tested explicit path, and verify cold/warm
+  equivalence; identical declarations plus v: dev are not cross-build semantic
+  proof. Release format markers, compatibility, migration, and downgrade policy
+  require a separate owner decision before the first release candidate.
 
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.

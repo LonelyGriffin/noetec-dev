@@ -1,23 +1,24 @@
-# Noetec Sync Security v3
+# Noetec Sync Security
 
 > Normative reference for the `sync-security` capability.
 > Section numbers are stable: requirements in `openspec/specs/sync-security/spec.md` cite them (for example "§4.2").
 
-**Format version: 3. Status: accepted target contract. Implementation exists for
-new vaults, but the capability remains ACCEPTED pending the
-[requirement-by-requirement coverage audit](https://github.com/LonelyGriffin/noetec-dev/issues/5).
-Sync v2 is archived and not interoperable.**
+**Status: accepted target contract. Implementation exists for new vaults, but
+the capability remains ACCEPTED pending the
+[requirement-by-requirement coverage audit](https://github.com/LonelyGriffin/noetec-dev/issues/5).**
 
 This contract defines vault users and permissions, signed device registries,
 invitations, key rotation, segment-seal authentication, HLC drift, and
 verification failures. Transaction and merge algorithms are defined in
-[sync transactions v3](sync-transactions-v3.md) (capability `sync-transactions`).
+[sync transactions](sync-transactions.md) (capability `sync-transactions`).
 
 **MUST**, **MUST NOT**, **SHOULD**, and **MAY** have their RFC 2119 and RFC 8174
 meanings.
 
-This format is new. Readers and writers are not required to accept earlier Noetec
-sync or security formats. No legacy sync compatibility is defined.
+Before the first release candidate, this is a mutable development contract that
+changes in place. Readers and writers accept only data satisfying the current
+contract. Every other input is invalid or unsupported without legacy-version
+classification, migration, fallback, or source modification.
 
 ## 1. Trust model
 
@@ -114,15 +115,15 @@ covering their exact bytes.
 The signing input is the exact covered prefix bytes, domain-separated:
 
 ```text
-UTF8("noetec.segment.v3\0") || exact transaction prefix bytes
+UTF8("noetec.segment\0") || exact transaction prefix bytes
 ```
 
 The seal binds every covered byte by signature; stream identity comes from the
 verified transactions and the directory, the segment identity and the
 active/sealed role from the file name, and the sequence range and covered
 length from the verified content. Nothing is restated — and therefore nothing
-can be normalized or re-encoded — inside the seal. The content hash of sync
-transactions v3 is computed over the same byte string.
+can be normalized or re-encoded — inside the seal. The transaction content hash
+is computed over the same byte string.
 
 The same signing model applies to active and sealed segments. Segment
 finalization, immutable publication, and file-role transitions are defined by
@@ -131,9 +132,11 @@ finalization, immutable publication, and file-role transitions are defined by
 ### 4.3. Stored seal bytes
 
 The stored seal is the minimal envelope
-`{"kind":"seal","format":"noetec.segment-seal","version":3,"signature":"…"}`
-serialized with the shared canonical JSON codec: fixed known-member order,
-no whitespace, the shared escaping profile, and safe integers only.
+`{"kind":"seal","format":"noetec.segment-seal","v":"dev","signature":"…"}`
+serialized with the shared canonical JSON codec: fixed known-member order `kind`,
+`format`, `v`, `signature`, no whitespace, the shared escaping profile, and safe
+integers only. The `v` member MUST be the exact string `dev`; every other marker
+is invalid or unsupported.
 
 Because the signature is computed over the exact covered bytes rather than
 over a canonicalization of seal fields, there is no NFC or other Unicode
@@ -145,9 +148,10 @@ are resolved by design and do not apply.
 
 ## 5. User authorization
 
-`.sync/users.json` is one owner-signed JSON object containing a format version,
-registry revision, parent revision, owner user ID, user records, and whole-file
-signature.
+`.sync/users.json` is one owner-signed JSON object containing `v` equal to the
+exact string `dev`, registry revision, parent revision, owner user ID, user
+records, and whole-file signature. Every other marker is invalid or unsupported
+without migration.
 
 Each user record contains `userId`, display `name`, `publicKey`, `historicalKeys`,
 `permissions`, `updatedAt`, nullable `removedAt`, and record signature. The owner
@@ -189,8 +193,9 @@ conformance.
 ## 7. Device registry
 
 `.sync/devices/<userId>.json` is one user-signed JSON object per authorized user.
-It contains version, revision, parent, `userId`, device records, and whole-file
-signature.
+It contains `v` equal to the exact string `dev`, revision, parent, `userId`,
+device records, and whole-file signature. Every other marker is invalid or
+unsupported without migration.
 
 Each device record contains `deviceId`, display `name`, `addedAt`, `updatedAt`,
 nullable `removedAt`, and record signature. Device IDs are unique within that
@@ -230,9 +235,9 @@ a new device ID and a new stream rather than reuse of old sequence numbers.
 There are no witness fields, cross-stream freshness references, dangling-witness
 exclusions, or witness-derived page flags.
 
-No mechanism in this version guarantees detection of unwitnessed truncation,
-whole-stream deletion, or consistent whole-folder rollback for a reader without
-prior local state or after deletion of its derived index.
+The current development contract does not guarantee detection of unwitnessed
+truncation, whole-stream deletion, or consistent whole-folder rollback for a
+reader without prior local state or after deletion of its derived index.
 
 ## 9. Verification and failures
 
