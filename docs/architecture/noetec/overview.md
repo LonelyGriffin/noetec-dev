@@ -10,8 +10,9 @@ Current storage architecture, in one sentence: a **journal-only, block-centric
 vault** with vault-wide state-based transactions, per-device segmented streams
 with end seals, content-addressed attachments, separate irreplaceable local
 writer state, and a rebuildable SQLite index. Witnesses, checkpoints, and
-shared SQLite are not part of the current version; any future checkpoint
-mechanism must remain a replay optimization and needs a separate design.
+shared SQLite are not part of the current development contract; any future
+checkpoint mechanism must remain a replay optimization and needs a separate
+design.
 Markdown v3, per-page OpLog, live JSON page files, and the v2 sync pipeline were
 removed; there is no migration path.
 
@@ -63,18 +64,18 @@ repositories/noetec/lib/
 │   ├── hlc.dart              Hlc — hybrid logical clock
 │   ├── page/                 Page, blocks, text segments, selection, edit actions
 │   │   └── schema/           Shared block schema: MaterializedPage/PageBlock/InlineValue/BlobReference
-│   ├── sync_tx/              Sync v3 identities, transaction envelope, changes, order keys, codecs
+│   ├── sync_tx/              Sync identities, transaction envelope, changes, order keys, codecs
 │   ├── device/               DeviceIdentity
 │   └── user/                 UserIdentity
 ├── service/                  Infrastructure services (interfaces + impls)
 ├── systems/
 │   ├── vault/                VaultSystem, recent vaults
 │   ├── page_system/          PageSystem + editing/selection/clipboard subsystems, catalog
-│   ├── persistence_system/   Save facade; v3/ holds WriterStateStore and branch WAL
+│   ├── persistence_system/   Save facade, WriterStateStore, and branch WAL
 │   ├── registry_system/      User/device registries
 │   ├── storage_engine/       Pure-Dart VaultReader/VaultWriter and ports
-│   ├── sync_v3_system/       Merge, pipeline, transport, blobs, runtime adapter
-│   ├── stream_v3_system/     Segment/seal layer of the journal
+│   ├── sync_system/       Merge, pipeline, transport, blobs, runtime adapter
+│   ├── stream_system/     Segment/seal layer of the journal
 │   ├── index_system/         Derived SQLite index
 │   ├── user_input_system/    IME/keyboard/pointer/clipboard handlers
 │   └── user_device_system/   User & device management controller
@@ -104,7 +105,7 @@ flowchart TB
         VR[VaultReader]
         PORTS[storage_ports.dart]
     end
-    subgraph Sync["sync_v3 / stream_v3 (pure Dart building blocks)"]
+    subgraph Sync["sync / stream (pure Dart building blocks)"]
         SP[SyncPipeline / Transport]
         MS[MergeState / MergeEngine]
         ST[Segments / VerifiedStreamReader]
@@ -129,4 +130,4 @@ flowchart TB
 ```
 
 The sync subgraph lists pure-Dart building blocks. `VaultRuntimeAdapter` lives in
-the same `sync_v3_system/` directory but is the Flutter-facing exception.
+the same `sync_system/` directory but is the Flutter-facing exception.

@@ -4,9 +4,9 @@
 
 Defines transport-independent immutable whole-file attachment objects and their references: hash identity, storage layout, references, publication, delivery of pending objects, retention, and compatibility. Transaction semantics belong to the `sync-transactions` capability. Object semantics apply to any transport; current verified transport coverage is file synchronization only.
 
-Status: ACCEPTED (format version 1).
+Status: ACCEPTED.
 
-The formal normative document is `openspec/reference/content-addressed-blobs-v1.md`; section numbers cited below (for example "§4") refer to it. Requirements use RFC 2119 and RFC 8174 meanings. The conformance test list is reference §8 and is covered by the "Conformance evidence" requirement.
+The formal normative document is `openspec/reference/content-addressed-blobs.md`; section numbers cited below (for example "§4") refer to it. Requirements use RFC 2119 and RFC 8174 meanings. The conformance test list is reference §8 and is covered by the "Conformance evidence" requirement.
 
 ## Requirements
 

@@ -103,7 +103,7 @@ state-based model suits small blocks, but whole-block last-writer-wins loses
 independent edits to different fields, and HLC alone does not establish
 causality. Automatic three-way content merge needs historical base values and a
 delivery-order-independent merge version model; the project chose explicit user
-resolution instead for the first version.
+resolution for the initial development contract.
 
 **Decision.** Use vault-wide, state-based saved transactions so a cross-page
 operation has one atomic history boundary. Versions carry explicit causal bases;
@@ -114,7 +114,12 @@ merge, stream, and seal rules belong to `sync-transactions` and `sync-security`;
 editor behavior belongs to `page-editing` and `saved-synchronization`.
 
 Keep the derived index disposable and separate from irreplaceable writer state.
-A durable outbox is the owner's recovery source for interrupted publication. The
+A durable outbox is the owner's recovery source for interrupted publication.
+Complete canonical property and conversion declarations identify merge semantics
+without numeric schema or mapping revisions. Every merge-semantic change
+explicitly invalidates affected development caches and verifies cold/warm
+equivalence after the tested index deletion/rebuild path; `v: dev` and identical
+declarations do not establish cross-build semantic compatibility. The
 architectural choice is therefore a journal-backed state machine with local
 recovery state, not a collection of independently synchronized page documents.
 
@@ -132,7 +137,7 @@ merge-state, warm-restart cache.
 - Unsaved edits keep their causal base during remote sync.
 - One end seal minimizes closed-segment verification; active-tail recovery matters because a torn active segment is temporarily unverifiable.
 - Finalization is a same-bytes step, never a fork signal.
-- Full history is retained in v1. Remote cursor loss after cache deletion is an accepted reset; old own-stream sequence numbers are never reused.
+- Full history is retained under the current development contract. Remote cursor loss after cache deletion is an accepted reset; old own-stream sequence numbers are never reused.
 - Merge-state can act as compact working state while the verified journal remains the full history; compaction removes payloads, not causal knowledge.
 
 **Alternatives rejected.**
@@ -300,11 +305,15 @@ allegedly disposable database irreplaceable.
 Deleting the index loses optimization and cached rollback knowledge; the reset
 device may accept an older correctly signed shared history, an explicit
 limitation of the trust model. Nothing irreplaceable may live only there.
-Expensive work runs outside the UI isolate. Both schemas are versioned, but only
-the index may be discarded on schema/integrity failure. No migrations or
-backward compatibility in the pre-alpha: only writer-state `schemaVersion` 4
-opens; others are rejected unmodified and follow the new-device recovery flow.
-Local schema changes never alter sync v3 wire formats.
+Expensive work runs outside the UI isolate. Both databases use fixed development
+`PRAGMA user_version = 0` plus complete structural validation of required tables,
+ordered columns, constraints, indexes, and invariant rows; neither has an
+independent numeric component version. Only the index may be discarded on
+schema/integrity failure. No migrations or backward compatibility exist before
+RC: a nonzero marker or malformed same-zero writer schema is rejected unmodified
+and follows the explicit recovery flow, while a malformed index is rebuilt
+without touching writer state, journal history, or unsaved branches. Local schema
+changes use the same in-place development-contract policy as wire formats.
 
 **Consequences.**
 - Derived data can be deleted without destroying unsaved work or reusing old own-stream sequences.

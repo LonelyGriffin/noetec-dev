@@ -1,35 +1,44 @@
-# Sync engine (sync v3)
+# Sync engine
 
-How the sync v3 building blocks are organized in code. Normative rules live in
-the `sync-transactions`, `sync-security`, `content-addressed-blobs`, and
-`saved-synchronization` capabilities and in `openspec/reference/`. This page
-maps them to code; it does not restate the protocol.
+How the synchronization building blocks are organized in code. Normative rules
+live in the `saved-synchronization` capability and the formal references for
+[sync transactions](../../../openspec/reference/sync-transactions.md),
+[sync security](../../../openspec/reference/sync-security.md), and
+[content-addressed blobs](../../../openspec/reference/content-addressed-blobs.md).
+This page maps them to code; it does not restate the protocol.
+
+Before the first release candidate, internal formats change in place without
+numeric component versions, migration, fallback, or legacy classification.
+Required JSON envelopes use exactly `v: dev`; the segment signing/hash domain is
+`noetec.segment\0`, and the current identity derivation salt is
+`noetec.identity`. Data outside the current contract is generically invalid or
+unsupported and is never rewritten by a reader.
 
 ## Mapping to capabilities
 
 | Capability | Main code |
 |---|---|
-| `sync-transactions` | `lib/entity/sync_tx/`, `sync_v3_system/save_transaction_builder.dart`, `merge_engine.dart`, `merge_state.dart`, `stream_v3_system/*` |
-| `sync-security` | `registry_system/`, `sync_v3_system/sync_authorization.dart` (`FileSyncRegistriesProvider`), `stream_v3_system/segment_seal*.dart`, `ICryptoService`, `ITrustStore` |
-| `content-addressed-blobs` | `sync_v3_system/blob_store.dart`, `blob_sync.dart`, `blob_publication.dart` |
+| `sync-transactions` | `lib/entity/sync_tx/`, `sync_system/save_transaction_builder.dart`, `merge_engine.dart`, `merge_state.dart`, `stream_system/*` |
+| `sync-security` | `registry_system/`, `sync_system/sync_authorization.dart` (`FileSyncRegistriesProvider`), `stream_system/segment_seal*.dart`, `ICryptoService`, `ITrustStore` |
+| `content-addressed-blobs` | `sync_system/blob_store.dart`, `blob_sync.dart`, `blob_publication.dart` |
 | `saved-synchronization` | `VaultWriter.runSyncRound`, `sync_pipeline.dart`, `sync_transport.dart`, `sync_discovery.dart`, conflict resolution on `VaultWriter` |
 
 ## Building blocks
 
 | Block | Files (under `lib/systems/`) | Role |
 |---|---|---|
-| Save builder | `sync_v3_system/save_transaction_builder.dart` | `BlockSaveBase`, `SaveTransactionBuilder`, `UnsavedEditorBranch`, `CopyIdAssignment` |
-| Merge | `sync_v3_system/merge_engine.dart`, `merge_state.dart`, `merge_state_codec.dart` | Classification, working state, and warm-cache codec |
-| Schema registry | `sync_v3_system/block_schema_registry.dart` | Built-in property merge policies and registered type-conversion mappings |
-| Journal history | `sync_v3_system/journal_causal_history.dart` | On-demand hydration of causal parents and historical value versions |
-| Pipeline | `sync_v3_system/sync_pipeline.dart`, `sync_transport.dart` (`FileSyncTransport`), `sync_discovery.dart` | Incremental sync round over the shared `.sync` area |
-| Rebuild | `sync_v3_system/sync_rebuild.dart` (`SyncStateRebuilder`) | Cold full-history materialization |
-| Publication | `sync_v3_system/outbox_segment_publisher.dart` (`OutboxSegmentPublisher`) | Atomic active-segment publication, torn-write repair |
-| Blobs | `sync_v3_system/blob_store.dart`, `blob_sync.dart`, `blob_publication.dart` (`BlobPublicationCoordinator`) | Content-addressed attachments |
-| Watching | `sync_v3_system/sync_area_watcher.dart` (owned by `IndexSystem`) | create/change/delete/rename events with content revisions |
-| Stream layer | `stream_v3_system/` | `SegmentOwnerWriter`, `SegmentCodec`, `VerifiedStreamReader`, `StreamPositionTracker`, `hlc_drift.dart` |
-| Registry/security | `registry_system/`, `sync_v3_system/sync_authorization.dart` | Owner-signed `users.json`, per-user `devices/<userId>.json`, per-round authorization |
-| Adapter | `sync_v3_system/vault_runtime_adapter.dart` | Flutter-side exposure |
+| Save builder | `sync_system/save_transaction_builder.dart` | `BlockSaveBase`, `SaveTransactionBuilder`, `UnsavedEditorBranch`, `CopyIdAssignment` |
+| Merge | `sync_system/merge_engine.dart`, `merge_state.dart`, `merge_state_codec.dart` | Classification, working state, and warm-cache codec |
+| Schema registry | `sync_system/block_schema_registry.dart` | Built-in property merge policies and registered type-conversion mappings |
+| Journal history | `sync_system/journal_causal_history.dart` | On-demand hydration of causal parents and historical value versions |
+| Pipeline | `sync_system/sync_pipeline.dart`, `sync_transport.dart` (`FileSyncTransport`), `sync_discovery.dart` | Incremental sync round over the shared `.sync` area |
+| Rebuild | `sync_system/sync_rebuild.dart` (`SyncStateRebuilder`) | Cold full-history materialization |
+| Publication | `sync_system/outbox_segment_publisher.dart` (`OutboxSegmentPublisher`) | Atomic active-segment publication, torn-write repair |
+| Blobs | `sync_system/blob_store.dart`, `blob_sync.dart`, `blob_publication.dart` (`BlobPublicationCoordinator`) | Content-addressed attachments |
+| Watching | `sync_system/sync_area_watcher.dart` (owned by `IndexSystem`) | create/change/delete/rename events with content revisions |
+| Stream layer | `stream_system/` | `SegmentOwnerWriter`, `SegmentCodec`, `VerifiedStreamReader`, `StreamPositionTracker`, `hlc_drift.dart` |
+| Registry/security | `registry_system/`, `sync_system/sync_authorization.dart` | Owner-signed `users.json`, per-user `devices/<userId>.json`, per-round authorization |
+| Adapter | `sync_system/vault_runtime_adapter.dart` | Flutter-side exposure |
 
 ### Stream layer
 
@@ -42,7 +51,10 @@ maps them to code; it does not restate the protocol.
 ### Merge state
 
 `MergeState` is the in-memory working representation used by `MergeEngine`.
-`MergeStateCodec` serializes the current-state subset for the warm-restart cache;
+`MergeStateCodec` serializes the current-state subset for the warm-restart cache
+under an exact `v: dev` envelope; the unrelated present-value tag `{'v': value}`
+is unchanged. Complete canonical property and conversion declarations identify
+merge semantics without `schemaVersion` or `mappingVersion`.
 `JournalCausalHistory` hydrates historical transaction/version metadata from the
 journal when merge classification needs it. The cache contents, eviction
 boundaries, and causal rules are specified by `sync-transactions` §5 and §11.
@@ -117,4 +129,7 @@ flowchart TD
 - Warm: sealed history below a cached head is never read; fails closed to cold on any inconsistency.
 - Cold: replays the FULL accepted history into an empty merge-state (fresh devices and cache resets alike). History covered by cached positions is replayed, not filtered; forks suspend the stream; gaps/invalid bytes are reported and skipped.
 - Live rounds stay incremental (`SyncPipeline.runRound`).
-- Both paths must produce equivalent results.
+- Both paths must produce equivalent results. Every merge-semantic change
+  explicitly invalidates affected development caches, exercises the tested index
+  deletion/rebuild path, and verifies cold/warm equivalence. `v: dev` and
+  identical declarations alone do not prove cross-build semantic compatibility.

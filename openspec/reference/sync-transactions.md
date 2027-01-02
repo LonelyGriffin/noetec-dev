@@ -1,18 +1,18 @@
-# Noetec Sync Transactions v3
+# Noetec Sync Transactions
 
 > Normative reference for the `sync-transactions` capability.
 
 
-**Format version: 3. Status: accepted target contract. Implementation exists for
-new vaults, but the capability remains ACCEPTED pending the
-[requirement-by-requirement coverage audit](https://github.com/LonelyGriffin/noetec-dev/issues/5).
-Sync v2 is archived and not interoperable.**
+**Status: accepted target contract. Implementation exists for new vaults, but
+the capability remains ACCEPTED pending the
+[requirement-by-requirement coverage audit](https://github.com/LonelyGriffin/noetec-dev/issues/5).**
 
 This contract defines vault-wide saved transactions, state-based values,
 structure, segmented streams, end seals, and transport-independent
 synchronization. User keys, authorization, signature verification, and drift
-warnings are defined in the `sync-security` capability (`openspec/reference/sync-security-v3.md`). Pages are
-materialized from merge state; transactions reference content-addressed blobs.
+warnings are defined in the `sync-security` capability
+(`openspec/reference/sync-security.md`). Pages are materialized from merge state;
+transactions reference content-addressed blobs.
 
 **MUST**, **MUST NOT**, **SHOULD**, and **MAY** have their RFC 2119 and RFC 8174
 meanings. Examples illustrate shape and do not override explicit requirements.
@@ -59,7 +59,7 @@ The logical envelope contains:
 ```json
 {
   "format": "noetec.transaction",
-  "version": 3,
+  "v": "dev",
   "stream": "<userId>--<deviceId>",
   "seq": 42,
   "txId": "<canonical transaction ID>",
@@ -68,6 +68,10 @@ The logical envelope contains:
   "changes": []
 }
 ```
+
+The `v` member is a strict format marker and MUST be the exact string `dev`.
+Every other marker is invalid or unsupported without legacy classification or
+migration. It does not replace validation of the complete envelope and semantics.
 
 The first transaction references no previous stream transaction. Later
 transactions MUST reference their own predecessor and MAY reference direct remote
@@ -134,7 +138,7 @@ explicit structural resolution that keeps the block alive MUST cover every
 competing delete version it overrides; while some competing deletes are
 acknowledged by a resolution and others are not, the retirement stays
 contested and derived as a conflict. Tombstones and their bases are retained
-permanently in version 1.
+permanently under the current development contract.
 
 ## 5. State-based field values
 
@@ -218,11 +222,14 @@ Each built-in property schema declares one policy:
   change index;
 - a named specialized policy defines its complete deterministic semantics.
 
-A transaction's declared policy MUST match the identified schema. Schemas and
-their versions MUST be available to every applying reader. Conflicting or unknown
-required schema declarations make the change unsupported rather than granting a
-writer freedom to choose a different merge rule. User-defined properties without
-a specialized schema use `conflict`.
+A transaction's declared policy MUST match the identified schema. Complete schema
+and conversion-mapping declarations MUST be available to every applying reader:
+property key, merge policy, reference behavior, conversion source and target, and
+complete conversion semantics. Numeric schema or mapping revision fields are not
+part of the development contract. Conflicting, incomplete, or unknown required
+declarations make the change unsupported rather than granting a writer freedom
+to choose a different merge rule or partially applying it. User-defined
+properties without a specialized schema use `conflict`.
 
 The initial version of a property, type, or content value has an empty base.
 Clearing a value is different from deleting its property or block.
@@ -282,8 +289,9 @@ logical transaction IDs or sequence. Sequence ranges MUST be contiguous within
 and between segments. Order between segments is established by the stream
 identity plus the contiguous signed sequence ranges alone; there is no hash
 chain between segment files, and readers MUST NOT maintain one. Cold repacking
-that changes sealed bytes is outside version 1 and requires a separate
-protocol; readers MUST NOT silently rewrite existing segments.
+that changes sealed bytes is outside the current development contract and
+requires a separate protocol; readers MUST NOT silently rewrite existing
+segments.
 
 ## 9. End seals
 
@@ -404,8 +412,10 @@ state. Unsaved editing branches remain attached to their original versions
 throughout.
 
 A WARM restart does not replay covered history. The rebuildable derived index caches the compact merge-state — current head values with provenance,
-placements, creation/identity state, tombstones, identity conflicts, schemas,
-and the verified stream frontiers. Historical version metadata and transaction
+placements, creation/identity state, tombstones, identity conflicts, complete
+schema and conversion declarations, and the verified stream frontiers. The cache
+envelope carries exactly `v: dev`; the unrelated tagged-value member `{'v': value}`
+continues to mean a present value and is not a format marker. Historical version metadata and transaction
 summaries are NOT cached: the signed journal supplies them on demand. On bind,
 the device restores the cached state only when it was merged under the same
 schema set and covers every cached verification position (and the durable own
@@ -417,7 +427,12 @@ foreign-format, schema-mismatched, or inconsistent cache — including a deliver
 that tops out below a cached frontier or contradicts it — fails closed to the
 cold full replay, which reports coverage gaps exactly as before. The cache
 memoizes a deterministic function and is never a second authority: deleting it
-is always safe and never touches writer state or unsaved branches.
+is always safe and never touches writer state or unsaved branches. Before RC,
+`v: dev` plus identical declarations is not proof that caches from different
+builds share implementation semantics. Every merge-semantic change explicitly
+invalidates affected development caches, rebuilds derived indexes through the
+tested explicit deletion/rebuild path, and verifies cold/warm equivalence. Writer
+state is never invalidated or deleted for this reason.
 
 Incremental synchronization (§10) then advances the verified frontier
 transaction by transaction: ordinary sync rounds fetch, verify, and merge only
@@ -471,16 +486,15 @@ transactions, not file observation order, to determine transaction atomicity.
 
 ## 13. Retention and compatibility
 
-Version 1 of this architecture retains the complete transaction history and all
-tombstones. Nothing authorizes history deletion. Retention epochs, GC,
+The current development contract retains the complete transaction history and
+all tombstones. Nothing authorizes history deletion. Retention epochs, GC,
 rebootstrap horizons, and partial replication require a separate contract.
 
-Sync v3 is a new wire format with no migration from or wire compatibility with
-sync v2. Existing v2 history is not translated or continued. Older vaults,
-sessions, and local writer-state schemas are not migrated, and checkpoints are
-not part of version 1 of this architecture. Readers MUST NOT
-accept per-page sync v2 entries, entry-level signatures, or witness fields, and
-the formats MUST NOT be mixed in one stream.
+Readers and writers support only the current development contract. Other
+histories, sessions, and writer-state schemas are invalid or unsupported and MUST
+NOT be translated, migrated, mixed, partially accepted, or classified as a
+supported legacy version. Checkpoints are outside this contract. Rejection does
+not rewrite source data.
 
 ## 14. Conformance evidence
 

@@ -870,7 +870,7 @@ physical devices.
 
 Recovery verification includes unsuccessful as well as successful paths:
 
-- unknown derivation versions and wrong generations;
+- unknown derivation schemes and wrong generations;
 - current, historical, and revoked keys;
 - forged, superseded, and missing recovery receipts;
 - a recovery signing key transition chain: a valid chain, a broken chain, and a
@@ -905,21 +905,22 @@ This is a deliberate pre-user clean break. Incompatible security or wire formats
 must be identified explicitly rather than silently presented as compatible with
 the current version.
 
-The new identity model cannot be expressed as an extension of sync-security
-format version 3. The change `add-profile-derived-identity` declares the next
-format version and identifies the affected structures:
+The new identity model changes the current `sync-security` development contract
+in place rather than declaring a next numeric format. The separate change
+`add-profile-derived-identity` identifies the affected structures:
 
-- the user registry version and each user record, which carries the derivation
-  scheme, public derivation metadata, and generation;
+- the user registry's strict `v: dev` envelope and each user record, which
+  carries the derivation scheme, public derivation metadata, and generation;
 - the owner key as a record separate from the membership key, because the owner
   key does not change with generation (10.6);
 - history boundaries per generation (10.4);
 - new signed files outside streams: recovery receipts and recovery signing key
   transitions (12.3, 12.3.1).
 
-Stream layout, seal signing input, device registry, and verification rules carry
-over from v3. The signature algorithm and key sizes are unchanged; only the
-provenance of keys changes. Exact field encodings are decided in that change.
+Stream layout, seal signing input, device registry, and verification rules remain
+governed by the current unversioned development contract. The signature algorithm
+and key sizes are unchanged; only the provenance of keys changes. Exact field
+encodings are decided in that change.
 
 The direction changes accepted requirements in existing specifications. They are
 not rewritten by this brief; each is changed by a delta in the relevant change:
